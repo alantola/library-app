@@ -24,7 +24,7 @@ public class MessagesController {
     public void postMessage(@RequestHeader(value="Authorization") String token,
                             @RequestBody Message messageRequest) {
         String userEmail = ExtractJWT.payLoadJWTExtraction(token, "\"https://library/secure/email\"");
-        System.out.println("userEmail: "+userEmail);
+        System.out.println("<<uuserEmail: "+userEmail);
         messagesService.postMessage(messageRequest,userEmail);
     }
 }
