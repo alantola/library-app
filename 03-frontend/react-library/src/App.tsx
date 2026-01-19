@@ -9,6 +9,7 @@ import { Redirect, Route, Switch } from "react-router-dom";
 import { BookCheckoutPage } from "./layouts/BookCheckoutPage/BookCheckoutPage";
 import { ReviewListPage } from "./layouts/BookCheckoutPage/ReviewListPage/ReviewListPage";
 import { ShelfPage } from "./layouts/ShelfPage/ShelfPage";
+import { MessagesPage } from "./layouts/MessagesPage/MessagesPage";
 
 export const App = () => {
   return (
@@ -34,7 +35,9 @@ export const App = () => {
           <Route path='/shelf'>
             <ShelfPage/>
           </Route>
-
+          <Route>
+            <MessagesPage />
+          </Route>
         </Switch>
       </div>
       <Footer />

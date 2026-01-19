@@ -15,6 +15,7 @@ import java.util.List;
 public interface BookRepository extends JpaRepository <Book, Long> {
     Page<Book> findByTitleContaining(@RequestParam("title") String title, Pageable pageable);
 
+    // Para el filtro por categoría
     Page<Book> findByCategory(@RequestParam("category") String category, Pageable pageable);
 
     @Query("select o from Book o where id in :book_ids")

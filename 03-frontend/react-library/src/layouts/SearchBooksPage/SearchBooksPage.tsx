@@ -25,9 +25,9 @@ export const SearchBooksPage = () => {
         url = `${baseUrl}?page=${currentPage - 1}&size=${booksPerPage}`;
       } else {
         let setWithPage = searchUrl.replace('<pageNumber>', `${currentPage - 1}`);
-        url = baseUrl + searchUrl;
+        url = baseUrl + setWithPage;
       }
-
+      console.log("URL generada por React:", url);
       const response = await fetch(url);
 
       if (!response.ok) {
@@ -90,10 +90,10 @@ export const SearchBooksPage = () => {
   const categoryField = (value: string) =>{
     setCurrentPage(1);
     if(
-        value.toLowerCase() ==='fe' ||
-        value.toLowerCase() ==='be' ||
-        value.toLowerCase() ==='data' ||
-        value.toLowerCase() ==='devops'
+        value.toLowerCase() ==='fantasy' ||
+        value.toLowerCase() ==='manga' ||
+        value.toLowerCase() ==='tech' ||
+        value.toLowerCase() ==='history'
     ){
         setCategorySelection(value);
         setSearchUrl(`/search/findByCategory?category=${value}&page=<pageNumber>&size=${booksPerPage}`)
@@ -154,24 +154,24 @@ export const SearchBooksPage = () => {
                       All
                     </a>
                   </li>
-                  <li onClick={() => categoryField('FE')}>
+                  <li onClick={() => categoryField('fantasy')}>
                     <a className="dropdown-item" href="#">
-                      Front End
+                      Fantasy
                     </a>
                   </li>
-                  <li onClick={() => categoryField('BE')}>
+                  <li onClick={() => categoryField('manga')}>
                     <a className="dropdown-item" href="#">
-                      Back End
+                      Manga
                     </a>
                   </li>
-                  <li onClick={() => categoryField('Data')}>
+                  <li onClick={() => categoryField('tech')}>
                     <a className="dropdown-item" href="#">
-                      Data
+                      Tech
                     </a>
                   </li>
-                  <li onClick={() => categoryField('DevOps')}>
+                  <li onClick={() => categoryField('history')}>
                     <a className="dropdown-item" href="#">
-                      DevOps
+                      History
                     </a>
                   </li>
                 </ul>

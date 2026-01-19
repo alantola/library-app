@@ -22,7 +22,8 @@ public class SecurityConfiguration {
                 configurer
 
                         .requestMatchers("/api/books/secure/**",
-                                "/api/reviews/secure/**")
+                                "/api/reviews/secure/**,",
+                                        "/api/messages/secure/**")
                         .authenticated()
 
                         .anyRequest().permitAll()
